@@ -1,22 +1,16 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace Src;
 
-use Src\Component;
-use PhpTui\Term\Actions;
-use PhpTui\Term\ClearType;
+use PhpTui\Term\{Actions, ClearType, KeyModifiers, Terminal};
 use PhpTui\Term\Event\CharKeyEvent;
-use PhpTui\Term\KeyModifiers;
-use PhpTui\Term\Terminal;
 use PhpTui\Tui\Display\Display;
 use PhpTui\Tui\DisplayBuilder;
-use PhpTui\Tui\Extension\Core\Widget\GridWidget;
-use PhpTui\Tui\Extension\Core\Widget\ParagraphWidget;
+use PhpTui\Tui\Extension\Core\Widget\{GridWidget, ParagraphWidget};
 use PhpTui\Tui\Layout\Constraint;
-use PhpTui\Tui\Widget\Direction;
-use PhpTui\Tui\Widget\Widget;
+use PhpTui\Tui\Widget\{Direction, Widget};
 use Src\Components\FiltersMenu;
 use Throwable;
 

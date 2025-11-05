@@ -1,16 +1,14 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace Src\Pages;
 
-use Src\Component;
 use PhpTui\Term\Event;
-use PhpTui\Tui\Extension\Core\Widget\BlockWidget;
-use PhpTui\Tui\Extension\Core\Widget\ParagraphWidget;
+use PhpTui\Tui\Extension\Core\Widget\{BlockWidget, ParagraphWidget};
 use PhpTui\Tui\Text\Title;
-use PhpTui\Tui\Widget\Borders;
-use PhpTui\Tui\Widget\Widget;
+use PhpTui\Tui\Widget\{Borders, Widget};
+use Src\Component;
 
 final class HelloWorld implements Component
 {

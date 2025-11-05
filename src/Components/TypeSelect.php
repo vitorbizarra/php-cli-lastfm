@@ -1,12 +1,12 @@
 <?php
 
+declare(strict_types = 1);
+
 namespace Src\Components;
 
-use PhpTui\Term\Event;
 use PhpTui\Term\Event\CodedKeyEvent;
-use PhpTui\Term\KeyCode;
-use PhpTui\Tui\Extension\Core\Widget\List\ListItem;
-use PhpTui\Tui\Extension\Core\Widget\List\ListState;
+use PhpTui\Term\{Event, KeyCode};
+use PhpTui\Tui\Extension\Core\Widget\List\{ListItem, ListState};
 use PhpTui\Tui\Extension\Core\Widget\ListWidget;
 use PhpTui\Tui\Widget\Widget;
 use Src\Component;
@@ -35,7 +35,7 @@ final class TypeSelect implements Component
             ->state($this->listState)
             ->items(
                 ...array_map(
-                    fn(string $type): ListItem => ListItem::fromString($type),
+                    fn (string $type): ListItem => ListItem::fromString($type),
                     self::TYPES,
                 )
             );
@@ -47,12 +47,14 @@ final class TypeSelect implements Component
             if ($event->code === KeyCode::Up) {
                 $this->selected = max(0, $this->selected - 1);
                 $this->listState->selected = $this->selected;
+
                 return;
             }
 
             if ($event->code === KeyCode::Down) {
                 $this->selected = min(count(self::TYPES) - 1, $this->selected + 1);
                 $this->listState->selected = $this->selected;
+
                 return;
             }
         }

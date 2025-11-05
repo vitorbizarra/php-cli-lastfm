@@ -1,25 +1,17 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace Src\Components;
 
-use PhpTui\Term\Event;
 use PhpTui\Term\Event\CodedKeyEvent;
-use PhpTui\Term\KeyCode;
+use PhpTui\Term\{Event, KeyCode};
 use PhpTui\Tui\Color\AnsiColor;
-use PhpTui\Tui\Extension\Core\Widget\BlockWidget;
-use PhpTui\Tui\Extension\Core\Widget\GridWidget;
-use PhpTui\Tui\Extension\Core\Widget\List\ListState;
-use PhpTui\Tui\Extension\Core\Widget\ListWidget;
-use PhpTui\Tui\Extension\Core\Widget\ParagraphWidget;
+use PhpTui\Tui\Extension\Core\Widget\{BlockWidget, GridWidget, ParagraphWidget};
 use PhpTui\Tui\Layout\Constraint;
 use PhpTui\Tui\Style\Style;
-use PhpTui\Tui\Text\Line;
 use PhpTui\Tui\Text\Title;
-use PhpTui\Tui\Widget\Borders;
-use PhpTui\Tui\Widget\Direction;
-use PhpTui\Tui\Widget\Widget;
+use PhpTui\Tui\Widget\{Borders, Direction, Widget};
 use Src\Component;
 
 final class FiltersMenu implements Component
