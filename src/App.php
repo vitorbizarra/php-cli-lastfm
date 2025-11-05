@@ -13,18 +13,23 @@ use PhpTui\Term\Terminal;
 use PhpTui\Tui\Display\Display;
 use PhpTui\Tui\DisplayBuilder;
 use PhpTui\Tui\Extension\Core\Widget\GridWidget;
+use PhpTui\Tui\Extension\Core\Widget\ParagraphWidget;
 use PhpTui\Tui\Layout\Constraint;
 use PhpTui\Tui\Widget\Direction;
 use PhpTui\Tui\Widget\Widget;
-use Src\Pages\HelloWorld;
+use Src\Components\FiltersMenu;
 use Throwable;
 
 final class App
 {
+    private FiltersMenu $filtersMenu;
+
     private function __construct(
         private Terminal $terminal,
         private Display $display,
-    ) {}
+    ) {
+        $this->filtersMenu = new FiltersMenu();
+    }
 
     public static function new(?Terminal $terminal = null): self
     {
@@ -77,7 +82,7 @@ final class App
                     }
                 }
 
-                $this->activePage()->handle($event);
+                $this->filtersMenu->handle($event);
             }
 
             $this->display->draw($this->layout());
@@ -95,20 +100,17 @@ final class App
         return 0;
     }
 
-    private function activePage(): Component
-    {
-        return new HelloWorld();
-    }
-
     private function layout(): Widget
     {
         return GridWidget::default()
-            ->direction(Direction::Vertical)
+            ->direction(Direction::Horizontal)
             ->constraints(
-                Constraint::min(1),
+                Constraint::percentage(15),
+                Constraint::percentage(85),
             )
             ->widgets(
-                $this->activePage()->build(),
+                $this->filtersMenu->build(),
+                ParagraphWidget::fromString("Content goes here"),
             );
     }
 }
