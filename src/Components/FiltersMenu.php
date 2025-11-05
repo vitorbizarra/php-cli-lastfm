@@ -26,6 +26,13 @@ final class FiltersMenu implements Component
 {
     private int $selected = 0;
 
+    private TypeSelect $typeSelect;
+
+    public function __construct()
+    {
+        $this->typeSelect = new TypeSelect();
+    }
+
     public function build(): Widget
     {
         return GridWidget::default()
@@ -43,7 +50,9 @@ final class FiltersMenu implements Component
                             ? Style::default()->fg(AnsiColor::Blue)
                             : Style::default()
                     )
-                    ->widget(ParagraphWidget::fromString("Hello World")),
+                    ->widget(
+                        $this->typeSelect->build()
+                    ),
                 BlockWidget::default()
                     ->titles(Title::fromString("Period"))
                     ->borders(Borders::ALL)
@@ -63,6 +72,13 @@ final class FiltersMenu implements Component
                 $this->selected = $this->switchTab();
             }
         }
+
+        $this->focusedComponent()->handle($event);
+    }
+
+    private function focusedComponent(): Component
+    {
+        return $this->typeSelect;
     }
 
     private function switchTab(): int
