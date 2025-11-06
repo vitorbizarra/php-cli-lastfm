@@ -7,7 +7,7 @@ namespace Src\Components;
 use PhpTui\Term\Event\CodedKeyEvent;
 use PhpTui\Term\{Event, KeyCode};
 use PhpTui\Tui\Color\AnsiColor;
-use PhpTui\Tui\Extension\Core\Widget\{BlockWidget, GridWidget, ParagraphWidget};
+use PhpTui\Tui\Extension\Core\Widget\{BlockWidget, GridWidget};
 use PhpTui\Tui\Layout\Constraint;
 use PhpTui\Tui\Style\Style;
 use PhpTui\Tui\Text\Title;
@@ -20,9 +20,12 @@ final class FiltersMenu implements Component
 
     private TypeSelect $typeSelect;
 
+    private PeriodSelect $periodSelect;
+
     public function __construct()
     {
         $this->typeSelect = new TypeSelect();
+        $this->periodSelect = new PeriodSelect();
     }
 
     public function build(): Widget
@@ -53,7 +56,7 @@ final class FiltersMenu implements Component
                             ? Style::default()->fg(AnsiColor::Blue)
                             : Style::default()
                     )
-                    ->widget(ParagraphWidget::fromString("Foo Bar"))
+                    ->widget($this->periodSelect->build())
             );
     }
 
@@ -70,7 +73,9 @@ final class FiltersMenu implements Component
 
     private function focusedComponent(): Component
     {
-        return $this->typeSelect;
+        return $this->selected === 0
+            ? $this->typeSelect
+            : $this->periodSelect;
     }
 
     private function switchTab(): int
