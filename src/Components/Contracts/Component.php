@@ -2,7 +2,7 @@
 
 declare(strict_types = 1);
 
-namespace Src;
+namespace Src\Components\Contracts;
 
 use PhpTui\Term\Event;
 use PhpTui\Tui\Widget\Widget;

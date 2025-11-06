@@ -12,7 +12,7 @@ use PhpTui\Tui\Layout\Constraint;
 use PhpTui\Tui\Style\Style;
 use PhpTui\Tui\Text\Title;
 use PhpTui\Tui\Widget\{Borders, Direction, Widget};
-use Src\Component;
+use Src\Components\Contracts\Component;
 
 final class FiltersMenu implements Component
 {

@@ -9,7 +9,7 @@ use PhpTui\Term\{Event, KeyCode};
 use PhpTui\Tui\Extension\Core\Widget\List\{ListItem, ListState};
 use PhpTui\Tui\Extension\Core\Widget\ListWidget;
 use PhpTui\Tui\Widget\Widget;
-use Src\Component;
+use Src\Components\Contracts\Component;
 
 final class TypeSelect implements Component
 {
